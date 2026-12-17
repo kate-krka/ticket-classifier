@@ -3,8 +3,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
-# Небольшой стартовый учебный датасет (НЕ пересекается с eval/eval_cases.jsonl)
-TRAIN_DATA = [
+BASELINE_TRAIN_DATA = [
     # billing
     ("С меня сняли лишнюю сумму за подписку", "billing"),
     ("Нужен возврат средств за отмененный заказ", "billing"),
@@ -28,35 +27,64 @@ TRAIN_DATA = [
     ("Не получается обновить email в настройках", "account"),
 ]
 
+CANDIDATE_TRAIN_DATA = BASELINE_TRAIN_DATA + [
+    # дополнительные примеры для billing (включая возврат/компенсацию и оплату)
+    ("Прошу компенсировать стоимость из-за задержки заказа", "billing"),
+    ("Верните часть оплаты за товар", "billing"),
+    ("Списали средства, но заказ не оформился", "billing"),
+    ("Не пришел возврат за отмененную позицию", "billing"),
+    # дополнительные примеры для delivery (статус посылки и отслеживание)
+    ("Статус посылки не обновляется несколько дней", "delivery"),
+    ("Долго висит статус доставки в трекинге", "delivery"),
+    ("Посылка застряла на сортировке, что делать?", "delivery"),
+    ("Доставка идет дольше обещанного срока", "delivery"),
+    # дополнительные примеры для account
+    ("Не могу зайти в профиль после смены пароля", "account"),
+    ("Код для входа не приходит на телефон", "account"),
+]
 
-def is_invalid_text(text: str) -> bool:
-    """Простая проверка мусорного/пустого ввода до вызова модели."""
+
+def is_invalid_text(text: str, strict_gibberish: bool = False) -> bool:
+    """Проверка пустого или бессмысленного ввода до вызова модели."""
     if not text or not text.strip():
         return True
     cleaned = text.strip()
-    # Если меньше 3 символов или нет ни одной буквы
     if len(cleaned) < 3 or not re.search(r"[а-яА-ЯёЁa-zA-Z]", cleaned):
         return True
-    # Если строка состоит из набора случайных согласных/цифр без пробелов (простейшая эвристика для baseline)
+
     letters = re.findall(r"[а-яА-ЯёЁa-zA-Z]", cleaned)
     vowels = re.findall(r"[аеёиоуыэюяАЕЁИОУЫЭЮЯaeiouyAEIOUY]", cleaned)
     if len(letters) >= 5 and len(vowels) == 0:
         return True
+
+    if strict_gibberish:
+        # Проверяем токены без пробелов на длинные цепочки согласных (характерно для набора «клавиатурного мусора»)
+        consonant_cluster = re.compile(r"[бвгджзйклмнпрстфхцчшщbcdfghjklmnpqrstvwxyz]{5,}", re.IGNORECASE)
+        for token in cleaned.split():
+            if consonant_cluster.search(token):
+                return True
+
     return False
 
 
-class BaselineTicketClassifier:
+class TicketClassifier:
     def __init__(self, version: str = "baseline-v0.1"):
         self.version = version
+        is_candidate = version.startswith("candidate")
+
+        self.ngram_range = (1, 2) if is_candidate else (1, 1)
+        self.strict_gibberish = is_candidate
+        self.train_data = CANDIDATE_TRAIN_DATA if is_candidate else BASELINE_TRAIN_DATA
+
         self.pipeline = Pipeline([
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 1))),
+            ("tfidf", TfidfVectorizer(ngram_range=self.ngram_range)),
             ("clf", LogisticRegression(max_iter=500, random_state=42)),
         ])
         self._is_trained = False
 
     def fit(self) -> None:
-        texts = [t for t, _ in TRAIN_DATA]
-        labels = [y for _, y in TRAIN_DATA]
+        texts = [t for t, _ in self.train_data]
+        labels = [y for _, y in self.train_data]
         self.pipeline.fit(texts, labels)
         self._is_trained = True
 
@@ -64,7 +92,7 @@ class BaselineTicketClassifier:
         if not self._is_trained:
             self.fit()
 
-        if is_invalid_text(text):
+        if is_invalid_text(text, strict_gibberish=self.strict_gibberish):
             return {
                 "category": "invalid",
                 "confidence": 1.0,
@@ -79,3 +107,7 @@ class BaselineTicketClassifier:
             "confidence": round(float(probs[best_idx]), 4),
             "model_version": self.version,
         }
+
+
+# Алиас для обратной совместимости
+BaselineTicketClassifier = TicketClassifier
