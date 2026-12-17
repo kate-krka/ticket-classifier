@@ -1,0 +1,20 @@
+﻿{"id": "eval_01", "text": "Списали деньги дважды за один заказ, помогите вернуть", "expected_category": "billing", "case_type": "normal"}
+{"id": "eval_02", "text": "Где мой чек об оплате за вчерашнюю покупку?", "expected_category": "billing", "case_type": "normal"}
+{"id": "eval_03", "text": "Не проходит оплата картой при оформлении корзины", "expected_category": "billing", "case_type": "normal"}
+{"id": "eval_04", "text": "Оформила возврат, но деньги за доставку не вернули", "expected_category": "billing", "case_type": "edge"}
+{"id": "eval_05", "text": "Курьер опоздал, можно компенсировать часть стоимости заказа?", "expected_category": "billing", "case_type": "edge"}
+{"id": "eval_06", "text": "Курьер не приехал в назначенный интервал, перенесите доставку", "expected_category": "delivery", "case_type": "normal"}
+{"id": "eval_07", "text": "Статус посылки не меняется уже пятый день", "expected_category": "delivery", "case_type": "normal"}
+{"id": "eval_08", "text": "Можно ли забрать заказ из другого пункта выдачи?", "expected_category": "delivery", "case_type": "normal"}
+{"id": "eval_09", "text": "Поменяла адрес доставки в профиле, но заказ едет по старому", "expected_category": "delivery", "case_type": "edge"}
+{"id": "eval_10", "text": "Привезли не ту коробку, нужен повторный выезд курьера", "expected_category": "delivery", "case_type": "edge"}
+{"id": "eval_11", "text": "Не приходит код подтверждения при входе в личный кабинет", "expected_category": "account", "case_type": "normal"}
+{"id": "eval_12", "text": "Хочу сменить пароль и привязанную почту в профиле", "expected_category": "account", "case_type": "normal"}
+{"id": "eval_13", "text": "Мой аккаунт заблокирован после нескольких попыток входа", "expected_category": "account", "case_type": "normal"}
+{"id": "eval_14", "text": "Удалите мой профиль и историю прошлых покупок", "expected_category": "account", "case_type": "edge"}
+{"id": "eval_15", "text": "Не могу посмотреть квитанцию, потому что не заходит в личный кабинет", "expected_category": "account", "case_type": "edge"}
+{"id": "eval_16", "text": "   ", "expected_category": "invalid", "case_type": "invalid"}
+{"id": "eval_17", "text": "ывапролджэ12345???", "expected_category": "invalid", "case_type": "invalid"}
+{"id": "eval_18", "text": "", "expected_category": "invalid", "case_type": "invalid"}
+{"id": "eval_19", "text": "!!! --- @@@ ###", "expected_category": "invalid", "case_type": "invalid"}
+{"id": "eval_20", "text": "a", "expected_category": "invalid", "case_type": "invalid"}
