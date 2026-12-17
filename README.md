@@ -1,4 +1,4 @@
-# Ticket Classifier (MLOps Pipeline)
+# Ticket Classifier
 
 Локальный классификатор обращений службы поддержки по четырем категориям (`billing`, `delivery`, `account`, `invalid`) на базе `scikit-learn` (`TfidfVectorizer` + `LogisticRegression`) с полным контуром воспроизводимости: версионированный eval-набор, quality gate (`accuracy >= 0.85`), логирование экспериментов и регистрация модели в `MLflow`, оркестрация в `Airflow`, HTTP-сервис на `FastAPI`, контейнеризация в `Docker`, автотесты (`pytest`) и `GitHub Actions CI`.
 
