@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-12-17T15:42:56.332949+00:00",
+  "model_version": "baseline-v0.1",
+  "ngram_range": [
+    1,
+    1
+  ],
+  "train_size": 18,
+  "eval_file": "eval/eval_cases.jsonl",
+  "total_cases": 20,
+  "correct_cases": 17,
+  "accuracy": 0.85,
+  "threshold": 0.85,
+  "quality_gate": "PASSED",
+  "errors": [
+    {
+      "id": "eval_05",
+      "case_type": "edge",
+      "text": "Курьер опоздал, можно компенсировать часть стоимости заказа?",
+      "expected": "billing",
+      "predicted": "delivery",
+      "confidence": 0.4471
+    },
+    {
+      "id": "eval_07",
+      "case_type": "normal",
+      "text": "Статус посылки не меняется уже пятый день",
+      "expected": "delivery",
+      "predicted": "account",
+      "confidence": 0.4267
+    },
+    {
+      "id": "eval_17",
+      "case_type": "invalid",
+      "text": "ывапролджэ12345???",
+      "expected": "invalid",
+      "predicted": "account",
+      "confidence": 0.3351
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-12-17T15:43:04.681991+00:00",
+  "model_version": "candidate-v0.2",
+  "ngram_range": [
+    1,
+    2
+  ],
+  "train_size": 28,
+  "eval_file": "eval/eval_cases.jsonl",
+  "total_cases": 20,
+  "correct_cases": 17,
+  "accuracy": 0.85,
+  "threshold": 0.85,
+  "quality_gate": "PASSED",
+  "errors": [
+    {
+      "id": "eval_10",
+      "case_type": "edge",
+      "text": "Привезли не ту коробку, нужен повторный выезд курьера",
+      "expected": "delivery",
+      "predicted": "billing",
+      "confidence": 0.3617
+    },
+    {
+      "id": "eval_14",
+      "case_type": "edge",
+      "text": "Удалите мой профиль и историю прошлых покупок",
+      "expected": "account",
+      "predicted": "delivery",
+      "confidence": 0.3409
+    },
+    {
+      "id": "eval_17",
+      "case_type": "invalid",
+      "text": "ывапролджэ12345???",
+      "expected": "invalid",
+      "predicted": "delivery",
+      "confidence": 0.3645
+    }
+  ]
+}
