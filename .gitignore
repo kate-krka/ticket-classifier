@@ -13,3 +13,4 @@ mlruns/
 *.pkl
 *.joblib
 '@ | Set-Content -Path .gitignore -Encoding utf8
+mlflow.db
