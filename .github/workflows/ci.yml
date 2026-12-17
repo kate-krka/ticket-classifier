@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest httpx
+
+      - name: Check Airflow DAG structure
+        run: |
+          python -c "import sys; sys.path.insert(0, 'dags'); import ticket_classifier_dag as m; assert m.dag.dag_id == 'ticket_classifier_pipeline'"
+
+      - name: Run unit and API tests
+        run: pytest -q
+
+      - name: Verify quality gate pass and block
+        run: |
+          python pipeline/run_pipeline.py --version candidate-v0.2 --threshold 0.85
+          if python pipeline/run_pipeline.py --version candidate-v0.2 --threshold 0.90; then
+            echo "Expected quality gate failure at 0.90"
+            exit 1
+          fi
