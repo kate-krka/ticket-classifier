@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-17T16:06:59.483920+00:00",
+  "timestamp_utc": "2026-12-17T16:17:06.783669+00:00",
   "model_version": "candidate-v0.2",
   "ngram_range": [
     1,
@@ -10,8 +10,8 @@
   "total_cases": 20,
   "correct_cases": 17,
   "accuracy": 0.85,
-  "threshold": 0.85,
-  "quality_gate": "PASSED",
+  "threshold": 0.9,
+  "quality_gate": "FAILED",
   "errors": [
     {
       "id": "eval_10",
