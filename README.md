@@ -1,23 +1,23 @@
 # Ticket Classifier (MLOps Pipeline)
 
-Автоматический классификатор обращений поддержки на базе scikit-learn (TfidfVectorizer + LogisticRegression) с предварительной проверкой некорректного/мусорного ввода, сохранением JSON-отчётов, трекингом экспериментов в MLflow и сквозным пайплайном prepare -> evaluate -> validate -> publish.
+Автоматический классификатор обращений поддержки на базе scikit-learn (TfidfVectorizer + LogisticRegression) с предварительной проверкой некорректного/мусорного ввода, сохранением JSON-отчетов, трекингом экспериментов в MLflow и сквозным пайплайном prepare -> evaluate -> validate -> publish.
 
 ## Категории запросов
 
-- illing — оплата, списания, чеки, возвраты и компенсации стоимости.
+- billing — оплата, списания, чеки, возвраты и компенсации стоимости.
 - delivery — статус и трекинг посылки, сроки доставки, работа курьера, повреждения/пересортица при доставке.
-- ccount — доступ к аккаунту, пароли, вход по SMS/коду, профиль, настройки и удаление учётной записи.
+- account — доступ к аккаунту, пароли, вход по SMS/коду, профиль, настройки и удаление учетной записи.
 - invalid — пустые строки, бессмысленный набор символов/клавиатурный мусор или запросы без осмысленного текста.
 
 ## Структура проекта
 
-- pp/model.py — предобработка/фильтр невалидного ввода (is_invalid_text) и классификатор (TicketClassifier) с поддержкой версий aseline-v0.1 и candidate-v0.2.
+- app/model.py — предобработка/фильтр невалидного ввода (is_invalid_text) и классификатор (TicketClassifier) с поддержкой версий baseline-v0.1 и candidate-v0.2.
 - eval/eval_cases.jsonl — тестовый/оценочный набор из 20 размеченных кейсов (
 ormal, edge, invalid).
-- pipeline/evaluate.py — расчёт ccuracy, вывод ошибок, проверка quality gate и сохранение отчёта в rtifacts/eval_<version>.json.
+- pipeline/evaluate.py — расчет accuracy, вывод ошибок, проверка quality gate и сохранение отчёта в artifacts/eval_<version>.json.
 - pipeline/log_mlflow.py — запись параметров, метрик, тегов, JSON-отчёта в MLflow и регистрация модели в Model Registry.
 - pipeline/run_pipeline.py — сквозной запуск этапов prepare -> evaluate -> validate -> publish.
-- rtifacts/ — JSON-отчёты запусков оценки.
+- artifacts/ — JSON-отчёты запусков оценки.
 - docs/project_passport.md — паспорт проекта, разбор ошибок и метрик.
 
 ## Быстрый старт
